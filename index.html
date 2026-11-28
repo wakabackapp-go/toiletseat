@@ -141,9 +141,9 @@ var $=function(x){return document.getElementById(x)};
 var pad=function(n){return ("0"+n).slice(-2)};
 function pk(){var o=$("pkg").options[$("pkg").selectedIndex];$("btn").textContent="CONFIRM MY ORDER \u2014 \u20a6"+o.getAttribute("data-p");$("offer").value=o.value}
 $("pkg").onchange=pk;pk();
-function done(q,o){fetch("thankyou.html",{method:"HEAD"}).then(function(r){if(r.ok)location.href=q;else throw 0}).catch(function(){$("tyo").textContent=o.value.replace(/ - N.*/,"")+" \u2014 \u20a6"+o.getAttribute("data-p");$("ty").style.display="block";window.scrollTo(0,0)})}
+function done(q,o){location.href=q}
 function go(f){var o=$("pkg").options[$("pkg").selectedIndex],b=$("btn");b.disabled=true;b.textContent="Submitting...";
-var q="thankyou.html?value="+o.getAttribute("data-p").replace(",","")+"&pkg="+encodeURIComponent(o.value);
+var q="https://thanksyoupage.netlify.app/thankyou.html?value="+o.getAttribute("data-p").replace(",","")+"&pkg="+encodeURIComponent(o.value);
 try{if(window.fbq)fbq("track","Lead")}catch(e){}try{if(window.ttq)ttq.track("SubmitForm")}catch(e){}
 fetch(f.action,{method:"POST",body:new FormData(f),headers:{Accept:"application/json"}}).then(function(){done(q,o)}).catch(function(){done(q,o)});return false}
 var end=Date.now()+5*3600*1000;
